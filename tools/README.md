@@ -168,3 +168,8 @@ hook_first3s_checker. كلها اتختبرت على بيانات حقيقية (
   مونتير ffmpeg، باحث last30days، منهجية superpowers (15)، CLI-Anything (2)،
   والباقي روابط موثقة بس. التفاصيل والتراخيص في `agent_team_skills/README.md`.
 - `design_md/` — 134 ملف DESIGN.md جاهز (ألوان/خطوط مواقع مشهورة، MIT).
+
+## قواعد مراجعة وفحص صارم (2026-12-15)
+- `agent_operations_kit/` — من Chisiki1/muse-agent-operations-kit (MIT، Markdown فقط بموافقة فادي):
+  مهارتا اكتشاف/إصلاح الأخطاء + فحص صارم قبل التسليم + قواعد مراجعة تلقائية في AGENTS.md.
+  الكيت الكامل والسجلات والتدقيقات المجدولة ما اتثبتوش عمداً. التفاصيل في `agent_operations_kit/README.md`.
