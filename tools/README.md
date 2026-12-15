@@ -134,3 +134,31 @@ arrow_overlay_maker، frame_drift_checker، posting_conflict_checker، redeem_co
 retention_risk_analyzer، thumbnail_text_fit، thumbnail_variant_maker، publish_pack_builder،
 backup_manifest، channel_lineup_calendar، trend_keyword_differ، comment_sentiment_meter،
 hook_first3s_checker. كلها اتختبرت على بيانات حقيقية (PMGC/المغارة/سكينه) — الحدود في تقرير المرحلة.
+
+## مرحلة 6 — مؤثرات صوتية للمشاهد (2026-12-12، بطلب الريس)
+- `sfx_library.py`: مكتبة 20 مؤثر مولّدة برمجياً بـffmpeg بدون ملفات
+  خارجية — حماس (riser/whoosh/boom/drum_hit/crowd_cheer/sword_clash)،
+  رعب (drone/heartbeat/whisper_noise/sting/creak/wind)، كوميدي
+  (boing/pop/slide_whistle/record_scratch)، انتقالات
+  (swoosh/ding/notification/cash_register). `--list/--category/--only/
+  --out-dir/--format wav|mp3`. الافتراضي: `~/workspace/company/sfx_library/`.
+- `sfx_mixer.py`: تركيب مؤثرات عند ثوانٍ محددة `--at "3.5:boom,7:whoosh@0.6"`
+  أو `--json cues.json`، مستوى لكل مؤثر، إخراج ملف جديد والأصل ما يتمسّش.
+  المؤثر الناقص بيتولّد تلقائياً؛ ولو الفيديو بلا صوت أصلاً بيتبني مسار صامت.
+- اتختبر فعلياً: توليد الـ20 كلهم + volumedetect لكل ملف (مفيش صمت؛
+  max بين ‎-12.8 و‎-3.0 dB، مستوى آمن)، وميكسر على أول 12ث من
+  cave_sample (sting/boom/whoosh/heartbeat) + اختبار JSON (ding/riser).
+- حدود صادقة: المؤثرات مولّدة رياضياً (تقريبية) مش تسجيلات حقيقية.
+  الأقوى: boom/riser/heartbeat/ding/sting. الأضعف تقريباً: crowd_cheer
+  وrecord_scratch وcash_register وwhisper_noise — طبقة دعم تحت المشهد،
+  مش بديل عن تسجيل حقيقي لو المشهد معتمد عليها.
+
+- `voice_studio.py`: أصوات عربية (قاهري ar-EG + فصحى ar-SA عبر edge-tts، بديل gTTS عند حجب الشبكة) + backends اختيارية بمفاتيح بيئة: --backend hamsa (HAMSA_API_KEY) / sawtak (SAWTAK_API_KEY+SAWTAK_VOICE_ID) / speechgen (SPEECHGEN_TOKEN+SPEECHGEN_EMAIL) — جملة أو حوار بشخصيات جاهزة + timings.json لمزامنة الشفايف
+- `lip_sync_2d.py`: مزامنة شفايف كارتون 2D عبر Rhubarb Lip Sync 1.14 (مثبت في `bin/rhubarb-1.14.0/`) — صورة شخصية + صوت + إحداثيات البق `--mouth x,y,w` (كسور 0-1) ← فيديو عمودي بأشكال بق A-H/X مرسومة وحركة تنفس خفيفة + ملف cues.json. المحلل الافتراضي phonetic (ينفع عربي)، وpocketSphinx إنجليزي. مثال: `python3 lip_sync_2d.py --image scene.webp --audio voice.mp3 --mouth 0.25,0.445,0.11 --out talking.mp4`
+- `character_animator.py`: تحريك شخصية 2D محدود (Talking Head) بدون ميزانية فيديو — Rhubarb للشفايف + تمايل راس + رمش + كاميرا push/left/right. مثال رفاعي: `--mouth 0.58,0.435,0.14 --eyes 0.52,0.315,0.75,0.315 --skin 235,165,110 --camera push`. حدود: أشكال بق مرسومة بسيطة ورقعة جلد باينة سنة على الوش نصف الواقعي؛ ما بيحرّكش إيدين/جسم (ده يحتاج Rig في Tahoma2D/OpenToonz/Synfig).
+- Tahoma2D/OpenToonz/Synfig: برامج GUI للـRig والعظام؛ Tahoma2D لينكس ~498MB وتنزيله فشل/وقف عند 270MB والبيئة headless، فما اتثبتش. البديل الجاهز: Rhubarb بيطلع `.dat` (Moho/OpenToonz/Tahoma) — اتولد `refai/output/rafaai_11_mouth.dat` فعلياً. `openfacefx` اتثبت pip كبديل منحنيات Viseme.
+
+## قواعد برمجة جاهزة
+- `ponytail_rules/` — قواعد Ponytail فقط (`AGENTS.md` + ترخيص MIT):
+  أقل كود جديد ممكن، إعادة استخدام الموجود والمكتبة القياسية أولاً،
+  من غير بلجن ولا هوكس. انسخ `AGENTS.md` لجذر المشروع لتفعيلها.
