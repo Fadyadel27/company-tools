@@ -162,3 +162,9 @@ hook_first3s_checker. كلها اتختبرت على بيانات حقيقية (
 - `ponytail_rules/` — قواعد Ponytail والمهارة الكاملة (`AGENTS.md` + `SKILL.md` + ترخيص MIT):
   أقل كود جديد ممكن، إعادة استخدام الموجود والمكتبة القياسية أولاً،
   من غير بلجن ولا هوكس. انسخ `AGENTS.md` لجذر المشروع لتفعيلها.
+
+## مهارات فريق الوكيل (2026-12-15)
+- `agent_team_skills/` — مهارات مختارة من دليل 7lol بموافقة فادي (Markdown فقط):
+  مونتير ffmpeg، باحث last30days، منهجية superpowers (15)، CLI-Anything (2)،
+  والباقي روابط موثقة بس. التفاصيل والتراخيص في `agent_team_skills/README.md`.
+- `design_md/` — 134 ملف DESIGN.md جاهز (ألوان/خطوط مواقع مشهورة، MIT).
