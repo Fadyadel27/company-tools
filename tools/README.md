@@ -159,6 +159,6 @@ hook_first3s_checker. كلها اتختبرت على بيانات حقيقية (
 - Tahoma2D/OpenToonz/Synfig: برامج GUI للـRig والعظام؛ Tahoma2D لينكس ~498MB وتنزيله فشل/وقف عند 270MB والبيئة headless، فما اتثبتش. البديل الجاهز: Rhubarb بيطلع `.dat` (Moho/OpenToonz/Tahoma) — اتولد `refai/output/rafaai_11_mouth.dat` فعلياً. `openfacefx` اتثبت pip كبديل منحنيات Viseme.
 
 ## قواعد برمجة جاهزة
-- `ponytail_rules/` — قواعد Ponytail فقط (`AGENTS.md` + ترخيص MIT):
+- `ponytail_rules/` — قواعد Ponytail والمهارة الكاملة (`AGENTS.md` + `SKILL.md` + ترخيص MIT):
   أقل كود جديد ممكن، إعادة استخدام الموجود والمكتبة القياسية أولاً،
   من غير بلجن ولا هوكس. انسخ `AGENTS.md` لجذر المشروع لتفعيلها.
